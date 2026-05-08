@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MyLand Sample Intake</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --red:     #EF3B23;
+    --maroon:  #9C231F;
+    --black:   #020202;
+    --charcoal:#303030;
+    --gray:    #ABABAB;
+    --light:   #F4F4F4;
+    --white:   #FFFFFF;
+    --green:   #1B5E20;
+    --blue:    #1565C0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--black);
+    min-height: 100vh;
+    padding-bottom: 2rem;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--maroon);
+    color: white;
+    padding: 1rem 1.25rem 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .header-logo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .header-logo span { color: #ffb3a9; }
+  .header-sub {
+    font-size: 0.72rem;
+    opacity: 0.75;
+    margin-top: 1px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── Role badge ── */
+  .role-banner {
+    padding: 0.6rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    color: white;
+    text-transform: uppercase;
+  }
+  .role-BASELINE     { background: var(--green); }
+  .role-SEASONAL     { background: var(--blue); }
+  .role-END_OF_SEASON{ background: var(--red); }
+
+  /* ── Pre-filled info card ── */
+  .info-card {
+    margin: 1rem 1rem 0;
+    background: white;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    border-left: 4px solid var(--red);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+  .info-label {
+    font-size: 0.65rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+  .info-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 0.65rem;
+  }
+  .info-value:last-child { margin-bottom: 0; }
+  .info-row { display: flex; gap: 1.5rem; }
+  .info-row .info-block { flex: 1; }
+  .treat-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: white;
+  }
+  .treat-MYLAND  { background: var(--red); }
+  .treat-CONTROL { background: var(--charcoal); }
+
+  /* ── Form ── */
+  .form-section {
+    margin: 1rem 1rem 0;
+    background: white;
+    border-radius: 10px;
+    padding: 1.1rem 1.1rem 1.2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+  .form-section h3 {
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+  .field { margin-bottom: 1rem; }
+  .field:last-child { margin-bottom: 0; }
+  label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.01em;
+  }
+  label .req { color: var(--red); margin-left: 2px; }
+  input, select {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--black);
+    background: white;
+    -webkit-appearance: none;
+    transition: border-color 0.15s;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(239,59,35,0.1);
+  }
+  .field-row { display: flex; gap: 0.75rem; }
+  .field-row .field { flex: 1; }
+
+  /* ── GPS note ── */
+  .gps-note {
+    margin: 0.75rem 1rem 0;
+    background: #fff9f9;
+    border: 1px solid #fdd;
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.72rem;
+    color: var(--charcoal);
+    font-family: 'DM Mono', monospace;
+    line-height: 1.5;
+  }
+  .gps-note strong { color: var(--maroon); }
+
+  /* ── Submit button ── */
+  .submit-wrap {
+    margin: 1.25rem 1rem 0;
+  }
+  button#submit-btn {
+    width: 100%;
+    padding: 0.95rem;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  button#submit-btn:active { transform: scale(0.98); background: var(--maroon); }
+  button#submit-btn:disabled { background: var(--gray); cursor: not-allowed; transform: none; }
+
+  /* ── States ── */
+  #status {
+    margin: 0.9rem 1rem 0;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    display: none;
+    line-height: 1.4;
+  }
+  #status.success {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    color: #1b5e20;
+    display: block;
+  }
+  #status.error {
+    background: #ffebee;
+    border: 1px solid #ef9a9a;
+    color: #b71c1c;
+    display: block;
+  }
+  #status.loading {
+    background: #e3f2fd;
+    border: 1px solid #90caf9;
+    color: #0d47a1;
+    display: block;
+  }
+
+  /* ── Success screen ── */
+  #success-screen {
+    display: none;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+  #success-screen .check {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  #success-screen h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+  #success-screen p {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+  #success-screen .task-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.6rem 1.2rem;
+    background: var(--maroon);
+    color: white;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="main-form">
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="header-logo">My<span>Land</span></div>
+      <div class="header-sub">SOIL SAMPLE INTAKE</div>
+    </div>
+  </div>
+
+  <!-- Role banner (dynamic) -->
+  <div class="role-banner" id="role-banner">LOADING...</div>
+
+  <!-- Pre-filled info -->
+  <div class="info-card">
+    <div class="info-row">
+      <div class="info-block">
+        <div class="info-label">Farm</div>
+        <div class="info-value" id="disp-farm">—</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Treatment</div>
+        <div class="info-value">
+          <span class="treat-badge" id="disp-treat">—</span>
+        </div>
+      </div>
+    </div>
+    <div class="info-label" style="margin-top:0.65rem">Field</div>
+    <div class="info-value" id="disp-field">—</div>
+    <div class="info-row">
+      <div class="info-block">
+        <div class="info-label">Pair ID</div>
+        <div class="info-value" id="disp-pair" style="font-family:'DM Mono',monospace;font-size:0.82rem">—</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Sample Role</div>
+        <div class="info-value" id="disp-role" style="font-size:0.82rem">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GPS coordinates -->
+  <div class="gps-note" id="gps-note" style="display:none">
+    <strong>GPS:</strong> <span id="disp-gps">—</span>
+  </div>
+
+  <!-- Ops fills in -->
+  <div class="form-section">
+    <h3>Complete this section in the field</h3>
+
+    <div class="field">
+      <label for="sample-date">Sampling Date <span class="req">*</span></label>
+      <input type="date" id="sample-date" required>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="depth">Depth <span class="req">*</span></label>
+        <select id="depth" required>
+          <option value="">Select...</option>
+          <option>0 - 6"</option>
+          <option>6 - 12"</option>
+          <option>0 - 12"</option>
+          <option>12 - 24"</option>
+          <option>24 - 36"</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sample-order">Sample Order <span class="req">*</span></label>
+        <input type="number" id="sample-order" min="1" max="99" placeholder="1" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="crop">Crop <span class="req">*</span></label>
+      <input type="text" id="crop" placeholder="e.g. Watermelon, Cotton..." required>
+    </div>
+
+    <div class="field">
+      <label for="notes">Notes <span style="color:var(--gray);font-weight:400">(optional)</span></label>
+      <input type="text" id="notes" placeholder="Any field observations...">
+    </div>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="submit-wrap">
+    <button id="submit-btn" onclick="submitToAsana()">Submit Sample Record</button>
+  </div>
+</div>
+
+<!-- Success screen -->
+<div id="success-screen">
+  <div class="check">✅</div>
+  <h2>Sample Logged!</h2>
+  <p id="success-msg">Your sample record has been submitted to Asana.<br>Haley and Kayla have been notified.</p>
+  <a id="asana-link" href="#" target="_blank" class="task-link">View in Asana →</a>
+</div>
+
+<script>
+// ── Parse URL params ──────────────────────────────────────────────────────
+const params = new URLSearchParams(window.location.search);
+const FARM      = decodeURIComponent(params.get('farm')     || '');
+const FIELD     = decodeURIComponent(params.get('field')    || '');
+const PAIR_ID   = decodeURIComponent(params.get('pair_id')  || '');
+const TREATMENT = decodeURIComponent(params.get('treatment')|| '');
+const ROLE      = decodeURIComponent(params.get('role')     || '');
+const TASK_GID  = decodeURIComponent(params.get('task_gid') || '');
+const GPS       = decodeURIComponent(params.get('gps')      || '');
+
+// Asana config — baked in at sticker generation time
+const ASANA_TOKEN   = params.get('tok') || '';   // short token passed via QR
+const PROJECT_GID   = '1214499834934526';
+const SECTION_GID   = '1214499834934527';
+const TIMING_GID    = '1214513227460017';
+const TIMING_OPTIONS = {
+  'BASELINE':      '1214513227460018',
+  'SEASONAL':      '1214513227460019',
+  'END OF SEASON': '1214513227460020',
+  'END_OF_SEASON': '1214513227460020',
+};
+
+// ── Populate display ──────────────────────────────────────────────────────
+document.getElementById('disp-farm').textContent  = FARM  || '—';
+document.getElementById('disp-field').textContent = FIELD || '—';
+document.getElementById('disp-pair').textContent  = PAIR_ID || '—';
+
+const roleDisplay = ROLE.replace(/_/g, ' ');
+document.getElementById('disp-role').textContent = roleDisplay;
+
+const treatEl = document.getElementById('disp-treat');
+treatEl.textContent = TREATMENT;
+treatEl.className = 'treat-badge treat-' + TREATMENT;
+
+const roleBanner = document.getElementById('role-banner');
+roleBanner.textContent = roleDisplay;
+roleBanner.className = 'role-banner role-' + ROLE;
+
+if (GPS) {
+  document.getElementById('gps-note').style.display = 'block';
+  document.getElementById('disp-gps').textContent = GPS;
+}
+
+// Default today's date
+document.getElementById('sample-date').valueAsDate = new Date();
+
+// ── Submit ────────────────────────────────────────────────────────────────
+async function submitToAsana() {
+  const date    = document.getElementById('sample-date').value;
+  const depth   = document.getElementById('depth').value;
+  const order   = document.getElementById('sample-order').value;
+  const crop    = document.getElementById('crop').value.trim();
+  const notes   = document.getElementById('notes').value.trim();
+
+  if (!date || !depth || !order || !crop) {
+    showStatus('Please fill in all required fields.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  showStatus('Submitting to Asana...', 'loading');
+
+  // Build task name and notes
+  const taskName = `${PAIR_ID} · ${roleDisplay} · ${TREATMENT} · ${date}`;
+  const taskNotes = [
+    `Farm: ${FARM}`,
+    `Field: ${FIELD}`,
+    `Pair ID: ${PAIR_ID}`,
+    `Treatment: ${TREATMENT}`,
+    `Sample Role: ${roleDisplay}`,
+    `Sampling Date: ${date}`,
+    `Depth: ${depth}`,
+    `Sample Order: ${order}`,
+    `Crop: ${crop}`,
+    GPS ? `GPS: ${GPS}` : '',
+    notes ? `Notes: ${notes}` : '',
+  ].filter(Boolean).join('\n');
+
+  const timingEnumGid = TIMING_OPTIONS[ROLE.toUpperCase()] || null;
+
+  const body = {
+    data: {
+      name: taskName,
+      notes: taskNotes,
+      projects: [PROJECT_GID],
+      memberships: [{ project: PROJECT_GID, section: SECTION_GID }],
+      custom_fields: timingEnumGid
+        ? { [TIMING_GID]: timingEnumGid }
+        : {},
+    }
+  };
+
+  // If we have a parent task GID, make it a subtask instead
+  if (TASK_GID) {
+    delete body.data.projects;
+    delete body.data.memberships;
+    body.data.parent = TASK_GID;
+  }
+
+  try {
+    const resp = await fetch('https://app.asana.com/api/1.0/tasks', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${ASANA_TOKEN}`,
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify(body),
+    });
+
+    const result = await resp.json();
+
+    if (resp.ok && result.data) {
+      const taskUrl = result.data.permalink_url || 
+        `https://app.asana.com/0/${PROJECT_GID}/${result.data.gid}`;
+      showSuccess(taskUrl);
+    } else {
+      const errMsg = result.errors?.[0]?.message || 'Unknown error';
+      showStatus(`Asana error: ${errMsg}`, 'error');
+      btn.disabled = false;
+    }
+  } catch(e) {
+    showStatus(`Network error: ${e.message}. Please check your connection and try again.`, 'error');
+    btn.disabled = false;
+  }
+}
+
+function showStatus(msg, type) {
+  const el = document.getElementById('status');
+  el.textContent = msg;
+  el.className = type;
+}
+
+function showSuccess(taskUrl) {
+  document.getElementById('main-form').style.display = 'none';
+  const s = document.getElementById('success-screen');
+  s.style.display = 'block';
+  document.getElementById('success-msg').innerHTML =
+    `<strong>${FARM} · ${FIELD}</strong><br>${roleDisplay} sample logged for ${TREATMENT}.<br><br>Haley and Kayla have been notified.`;
+  document.getElementById('asana-link').href = taskUrl;
+}
+</script>
+</body>
+</html>
